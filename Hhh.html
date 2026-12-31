@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, My Love Hoori</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Great Vibes, Playfair Display, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#090916',
+            plum: '#1e1026',
+            rosegold: '#e8b4a6',
+            champagne: '#f7d9c4',
+            blush: '#ff7aa2',
+            gold: '#ffd166',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Base & Romantic Theme Styles */
+    body {
+      background: radial-gradient(circle at top center, #2d1436 0%, #140c21 45%, #070712 100%);
+      color: #fdf2f8;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fullscreen Crossfading Couple Background Slideshow */
+    #bg-slideshow {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    .bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 2s ease-in-out, transform 9s ease-out;
+    }
+    .bg-slide.active {
+      opacity: 0.42;
+      transform: scale(1.0);
+    }
+    #bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle at top center, rgba(45, 20, 54, 0.55) 0%, rgba(16, 9, 28, 0.78) 55%, rgba(7, 7, 18, 0.92) 100%);
+      backdrop-filter: blur(2px);
+    }
+
+    /* Ambient Canvas Layer */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glassmorphism Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(247, 217, 196, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Glowing Gold / Rose Text */
+    .text-glow-gold {
+      background: linear-gradient(135deg, #fff5e1 0%, #ffd166 40%, #ff8fab 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 190, 118, 0.35));
+    }
+
+    /* Animated Shimmer Button */
+    .btn-romantic {
+      background: linear-gradient(135deg, #ff7aa2 0%, #e06384 50%, #d4a373 100%);
+      box-shadow: 0 8px 25px rgba(255, 122, 162, 0.35);
+      transition: all 0.3s ease;
+    }
+    .btn-romantic:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(255, 122, 162, 0.55);
+    }
+    .btn-romantic:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Floating Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Wax Seal Pulse */
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(190, 18, 60, 0.6); }
+      50% { box-shadow: 0 0 0 12px rgba(190, 18, 60, 0); }
+    }
+    .wax-seal {
+      animation: sealPulse 2.5s infinite;
+    }
+
+    /* Memory Card Flip */
+    .memory-card {
+      perspective: 800px;
+    }
+    .memory-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s;
+      transform-style: preserve-3d;
+    }
+    .memory-card.flipped .memory-inner {
+      transform: rotateY(180deg);
+    }
+    .memory-front, .memory-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1rem;
+    }
+    .memory-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Letter Reveal Transition */
+    #letter-content {
+      transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #090916; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#ff7aa2, #ffd166); border-radius: 99px; }
+
+    /* Catch the Hearts Game Area */
+    #catch-area {
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .falling-heart {
+      position: absolute;
+      font-size: 1.75rem;
+      user-select: none;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="selection:bg-pink-500/40 selection:text-white">
+
+  <!-- Fullscreen Crossfading Couple Photos Slideshow -->
+  <div id="bg-slideshow">
+    <div class="bg-slide active" style="background-image: url('GEM_PHOTO_5D19FCEB-3CD5-4B46-9846-38AAB4FB5E1E_L0_001_6FE4C119-94D8-4A0D-83CF-4F47EC01619B_IMG_7267.jpeg');"></div>
+    <div class="bg-slide" style="background-image: url('GEM_PHOTO_A2589CA3-B262-40DA-9C86-C0E31E687747_L0_001_77790F1E-5AC0-4932-894D-F550ABF2DC63_IMG_7268.jpeg');"></div>
+    <div class="bg-slide" style="background-image: url('GEM_PHOTO_44620FA4-DE6E-4EBD-81A7-1CC7888D87D1_L0_001_4C89FC8A-D6E9-4BDC-AC7C-D6FC8E508CDC_IMG_7270.jpeg');"></div>
+    <div class="bg-slide" style="background-image: url('GEM_PHOTO_78F312B7-BA9D-4AEB-84E4-190E1F740157_L0_001_CE4E1F10-DF60-46E6-BAE8-BBEA46078280_IMG_7272.jpeg');"></div>
+    <div class="bg-slide" style="background-image: url('GEM_PHOTO_0B30EA5C-346E-494F-AB05-07B65B133D42_L0_001_recent_photo_1695DC68-AF82-4321-8DA0-EFE35B609E34.jpg');"></div>
+    <div class="bg-slide" style="background-image: url('GEM_PHOTO_A8FE3A7F-4CFF-4E80-A2D2-2001B4F4EC20_L0_001_C4D3AC4E-166C-4C5F-B928-DE6C09849BC5_IMG_7271.jpeg');"></div>
+    <div class="bg-slide" style="background-image: url('GEM_PHOTO_AFFDAA18-6B34-4626-BD63-D2659881C56E_L0_001_recent_photo_F61D4928-3FB9-437A-B487-03622D465189.jpg');"></div>
+  </div>
+  <div id="bg-overlay"></div>
+
+  <!-- Background Fireworks & Sparkles Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Toast / Message Box (Never use alert) -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+    <div class="glass-card px-6 py-3 rounded-full border border-pink-300/40 text-champagne text-sm sm:text-base font-medium shadow-2xl flex items-center gap-2">
+      <span id="toast-icon">💖</span>
+      <span id="toast-text">Happy New Year Hoori!</span>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="sticky top-0 z-40 px-4 pt-4">
+    <nav class="max-w-5xl mx-auto glass-card rounded-full px-5 py-3 flex items-center justify-between gap-3">
+      <a href="#hero" class="flex items-center gap-2 group">
+        <span class="text-xl animate-pulse">✨</span>
+        <span class="font-script text-2xl sm:text-3xl text-rosegold tracking-wide group-hover:text-gold transition">Hoori 2027</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm text-champagne/90 font-medium">
+        <a href="#hero" class="hover:text-gold transition">Home</a>
+        <a href="#love-letter" class="hover:text-gold transition">Love Letter</a>
+        <a href="#memories-gallery" class="hover:text-gold transition">Memories</a>
+        <a href="#games-arcade" class="hover:text-gold transition">11 Games</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="toggle-bg-btn" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-rosegold/40 bg-white/5 text-champagne hover:bg-white/15 transition flex items-center gap-1">
+          <span>🖼️</span>
+          <span id="bg-label" class="hidden sm:inline">Photos: ON</span>
+        </button>
+        <button id="toggle-fx-btn" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-gold/40 bg-gold/10 text-gold hover:bg-gold/20 transition flex items-center gap-1.5">
+          <span id="fx-icon">🎆</span>
+          <span id="fx-label">Fireworks: ON</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 pb-24 space-y-24">
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="pt-14 sm:pt-20 text-center flex flex-col items-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm text-gold tracking-widest uppercase mb-6 animate-float">
+        <span>✨</span>
+        <span>Welcome To Our New Year</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold leading-tight mb-4">
+        Happy New Year <span class="text-glow-gold block sm:inline">2027</span>
+      </h1>
+      <p class="font-script text-4xl sm:text-6xl text-blush mb-6 drop-shadow-[0_0_15px_rgba(255,122,162,0.5)]">
+        My Love Hoori
+      </p>
+
+      <p class="max-w-2xl text-champagne/85 text-base sm:text-lg leading-relaxed mb-8">
+        Every second of the past year was brighter because of you. Here is to 365 more days of laughter, late-night talks, endless love, and making beautiful memories together.
+      </p>
+
+      <!-- Live Countdown / Date Status -->
+      <div class="glass-card rounded-3xl p-5 sm:p-6 mb-8 w-full max-w-2xl">
+        <p id="countdown-heading" class="text-xs uppercase tracking-[0.2em] text-rosegold mb-3">
+          Countdown to 2027 Together
+        </p>
+        <div id="countdown-grid" class="grid grid-cols-4 gap-3 sm:gap-5">
+          <div class="bg-white/5 rounded-2xl py-3 border border-white/10">
+            <div id="cd-days" class="font-serif text-2xl sm:text-4xl font-bold text-gold">00</div>
+            <div class="text-[11px] sm:text-xs text-champagne/70 uppercase tracking-wider mt-1">Days</div>
+          </div>
+          <div class="bg-white/5 rounded-2xl py-3 border border-white/10">
+            <div id="cd-hours" class="font-serif text-2xl sm:text-4xl font-bold text-gold">00</div>
+            <div class="text-[11px] sm:text-xs text-champagne/70 uppercase tracking-wider mt-1">Hours</div>
+          </div>
+          <div class="bg-white/5 rounded-2xl py-3 border border-white/10">
+            <div id="cd-mins" class="font-serif text-2xl sm:text-4xl font-bold text-gold">00</div>
+            <div class="text-[11px] sm:text-xs text-champagne/70 uppercase tracking-wider mt-1">Mins</div>
+          </div>
+          <div class="bg-white/5 rounded-2xl py-3 border border-white/10">
+            <div id="cd-secs" class="font-serif text-2xl sm:text-4xl font-bold text-gold">00</div>
+            <div class="text-[11px] sm:text-xs text-champagne/70 uppercase tracking-wider mt-1">Secs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button id="celebrate-btn" class="btn-romantic text-white font-semibold px-8 py-4 rounded-full text-base sm:text-lg flex items-center gap-2">
+          <span>🎉</span>
+          <span>Celebrate 2027!</span>
+        </button>
+        <a href="#love-letter" class="glass-card px-7 py-4 rounded-full text-champagne font-medium hover:bg-white/10 transition flex items-center gap-2">
+          <span>💌</span>
+          <span>Read Your Letter</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. LOVE LETTER SECTION (ROMAN URDU) -->
+    <section id="love-letter" class="scroll-mt-24">
+      <div class="text-center mb-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold">Straight From My Heart</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2 text-glow-gold">A Letter for Hoori</h2>
+      </div>
+
+      <!-- Interactive Envelope / Wax Seal Card -->
+      <div class="max-w-3xl mx-auto glass-card rounded-[2rem] p-6 sm:p-10 relative overflow-hidden">
+        <!-- Decorative Corner Glows -->
+        <div class="absolute -top-16 -right-16 w-48 h-48 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Envelope Cover / Toggle Header -->
+        <div class="text-center relative z-10">
+          <p class="font-script text-3xl sm:text-4xl text-rosegold mb-2">Meri Pyari Hoori</p>
+          <p id="envelope-hint" class="text-sm text-champagne/75 mb-5">Tap the wax seal below to open your New Year love letter</p>
+
+          <button id="open-letter-btn" aria-label="Open Love Letter" class="mx-auto w-20 h-20 rounded-full bg-gradient-to-br from-rose-700 via-rose-600 to-red-900 border-2 border-amber-200/60 wax-seal flex items-center justify-center text-3xl text-amber-100 hover:scale-110 transition-transform duration-300 cursor-pointer shadow-xl">
+            <span id="seal-emoji">❤️</span>
+          </button>
+        </div>
+
+        <!-- Collapsible Letter Content -->
+        <div id="letter-content" class="max-h-0 opacity-0 translate-y-4 overflow-hidden relative z-10">
+          <div class="mt-8 pt-8 border-t border-rosegold/25 text-champagne/95 space-y-5 text-base sm:text-lg leading-relaxed font-light">
+            <p class="font-serif italic text-xl sm:text-2xl text-gold">Meri Jaan, Meri Pyari Hoori,</p>
+
+            <p>
+              Naya saal 2027 mubarak ho meri zindagi ki sabse khoobsurat wajah ko. Jab main pichle saal ko mur kar dekhta hoon, to mujhe sirf ek hi cheez sabse zyada yaad aati hai — tumhari pyari si muskurahat aur woh saare pal jo tumne apni mohabbat se roshan kar diye.
+            </p>
+
+            <p>
+              Tum sirf meri mohabbat nahi ho, tum mera sukoon ho, meri duaon ka sabse pyara jawab ho, aur woh khwab ho jo main hamesha jeena chahta hoon. Jab bhi duniya thaka deti hai, tumhari ek baat aur tumhari awaaz mera sara gham door kar deti hai.
+            </p>
+
+            <p>
+              Is naye saal mein mera bas ek hi wada hai tumse: main har khushi aur har mushkil mein tumhara hath thaam kar chalunga. Chahe mausam koi bhi ho, meri mohabbat tumhare liye har din aur gehri hoti jayegi. Dua hai ke 2027 hamare liye dher saari khushiyan, sehat, aur aik sath bitaye huye yaadgar lamhe lekar aaye.
+            </p>
+
+            <p class="font-serif italic text-pink-200 text-lg sm:text-xl pt-2">
+              "Hamesha khush raho, muskurati raho, aur hamesha meri ban kar raho."
+            </p>
+
+            <!-- Glowing Shayari: Mohabbat, Faasla aur Khayal -->
+            <div class="mt-6 p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-pink-500/15 via-purple-900/25 to-amber-400/10 border border-gold/30 shadow-[0_0_25px_rgba(255,209,102,0.12)] space-y-5 text-center">
+              <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">✨ Shayari: Mohabbat, Faasla aur Khayal ✨</p>
+
+              <div class="space-y-1 font-serif italic text-base sm:text-lg text-pink-100">
+                <p>Tum meri rooh ka sukoon, mera pehla khayal ho,</p>
+                <p>Har dua mein jo manga, woh haseen sawaal ho.</p>
+              </div>
+
+              <div class="w-16 h-px bg-gold/30 mx-auto"></div>
+
+              <div class="space-y-1 font-serif italic text-base sm:text-lg text-champagne">
+                <p>Faasle chahe meelon ke hon darmiyan hamare,</p>
+                <p>Dil ki har dhadkan mein sirf tumhara hi intezaar ho.</p>
+              </div>
+
+              <div class="w-16 h-px bg-gold/30 mx-auto"></div>
+
+              <div class="space-y-1 font-serif italic text-base sm:text-lg text-pink-100">
+                <p>Jab aankhein band karta hoon, tum paas aa jaati ho,</p>
+                <p>Khayalon ki duniya mein meri Hoori ban kar cha jaati ho.</p>
+              </div>
+            </div>
+
+            <div class="pt-4 text-right">
+              <p class="text-sm text-rosegold uppercase tracking-widest">Happy New Year 2027, My Love</p>
+              <p class="font-script text-4xl text-gold mt-1">Tumhara hamesha, Ahmed 💕</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5. MEMORIES GALLERY STRIP -->
+    <section id="memories-gallery" class="scroll-mt-24">
+      <div class="text-center mb-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-rosegold">Frames of Our Love</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 text-glow-gold">Our Dreamy Memories</h2>
+      </div>
+      <div class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory">
+        <img src="GEM_PHOTO_5D19FCEB-3CD5-4B46-9846-38AAB4FB5E1E_L0_001_6FE4C119-94D8-4A0D-83CF-4F47EC01619B_IMG_7267.jpeg" alt="Couple memory 1" class="w-56 h-72 object-cover rounded-3xl border border-gold/30 shadow-xl shrink-0 snap-center hover:scale-105 transition duration-300" />
+        <img src="GEM_PHOTO_A2589CA3-B262-40DA-9C86-C0E31E687747_L0_001_77790F1E-5AC0-4932-894D-F550ABF2DC63_IMG_7268.jpeg" alt="Couple memory 2" class="w-56 h-72 object-cover rounded-3xl border border-pink-300/30 shadow-xl shrink-0 snap-center hover:scale-105 transition duration-300" />
+        <img src="GEM_PHOTO_44620FA4-DE6E-4EBD-81A7-1CC7888D87D1_L0_001_4C89FC8A-D6E9-4BDC-AC7C-D6FC8E508CDC_IMG_7270.jpeg" alt="Couple memory 3" class="w-56 h-72 object-cover rounded-3xl border border-gold/30 shadow-xl shrink-0 snap-center hover:scale-105 transition duration-300" />
+        <img src="GEM_PHOTO_78F312B7-BA9D-4AEB-84E4-190E1F740157_L0_001_CE4E1F10-DF60-46E6-BAE8-BBEA46078280_IMG_7272.jpeg" alt="Couple memory 4" class="w-56 h-72 object-cover rounded-3xl border border-pink-300/30 shadow-xl shrink-0 snap-center hover:scale-105 transition duration-300" />
+        <img src="GEM_PHOTO_0B30EA5C-346E-494F-AB05-07B65B133D42_L0_001_recent_photo_1695DC68-AF82-4321-8DA0-EFE35B609E34.jpg" alt="Couple memory 5" class="w-56 h-72 object-cover rounded-3xl border border-gold/30 shadow-xl shrink-0 snap-center hover:scale-105 transition duration-300" />
+        <img src="GEM_PHOTO_A8FE3A7F-4CFF-4E80-A2D2-2001B4F4EC20_L0_001_C4D3AC4E-166C-4C5F-B928-DE6C09849BC5_IMG_7271.jpeg" alt="Couple memory 6" class="w-56 h-72 object-cover rounded-3xl border border-pink-300/30 shadow-xl shrink-0 snap-center hover:scale-105 transition duration-300" />
+        <img src="GEM_PHOTO_AFFDAA18-6B34-4626-BD63-D2659881C56E_L0_001_recent_photo_F61D4928-3FB9-437A-B487-03622D465189.jpg" alt="Couple memory 7" class="w-56 h-72 object-cover rounded-3xl border border-gold/30 shadow-xl shrink-0 snap-center hover:scale-105 transition duration-300" />
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE 11 LOVE & PARTY GAMES ARCADE -->
+    <section id="games-arcade" class="scroll-mt-24">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.25em] text-blush">Made Just For Hoori &amp; Ahmed</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2 text-glow-gold">11 Love &amp; Party Games Arcade</h2>
+        <p class="text-champagne/80 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+          Choose any game below to play right here! Featuring 8 romantic classics, 2 funny celebration games for Hoori, and a sweet Kiss Game.
+        </p>
+      </div>
+
+      <!-- Game Selection Tabs -->
+      <div id="game-tabs" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-8">
+        <button data-game="memory" class="game-tab glass-card px-4 py-3 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 border-pink-400/60 bg-pink-500/20 text-white transition">
+          <span class="text-xl">🃏</span><span>1. Memory Match</span>
+        </button>
+        <button data-game="quiz" class="game-tab glass-card px-4 py-3 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 text-champagne/85 hover:bg-white/10 transition">
+          <span class="text-xl">💕</span><span>2. Love Quiz</span>
+        </button>
+        <button data-game="catch" class="game-tab glass-card px-4 py-3 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 text-champagne/85 hover:bg-white/10 transition">
+          <span class="text-xl">🧺</span><span>3. Catch Hearts</span>
+        </button>
+        <button data-game="wheel" class="game-tab glass-card px-4 py-3 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 text-champagne/85 hover:bg-white/10 transition">
+          <span class="text-xl">🎡</span><span>4. Love Wheel</span>
+        </button>
+        <button data-game="meter" class="game-tab glass-card px-4 py-3 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 text-champagne/85 hover:bg-white/10 transition">
+          <span class="text-xl">💓</span><span>5. Love Meter</span>
+        </button>
+        <button data-game="puzzle" class="game-tab glass-card px-4 py-3 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 text-champagne/85 hover:bg-white/10 transition">
+          <span class="text-xl">🔤</span><span>6. Word Puzzle</span>
+        </button>
+        <button data-game="ttt" class="game-tab glass-card px-4 py-3 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 text-champagne/85 hover:bg-white/10 transition">
+          <span class="text-xl">❌</span><span>7. Hearts vs Kisses</span>
+        </button>
+        <button data-game="jar" class="game-tab glass-card px-4 py-3 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 text-champagne/85 hover:bg-white/10 transition">
+          <span class="text-xl">🫙</span><span>8. Reasons Jar</span>
+        </button>
+        <button data-game="dance" class="game-tab glass-card px-4 py-3 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 text-champagne/85 hover:bg-white/10 transition">
+          <span class="text-xl">💃</span><span>9. Hoori's Dance Party</span>
+        </button>
+        <button data-game="spinner" class="game-tab glass-card px-4 py-3 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 text-champagne/85 hover:bg-white/10 transition">
+          <span class="text-xl">🎰</span><span>10. Funny Resolutions</span>
+        </button>
+        <button data-game="kiss" class="game-tab glass-card px-4 py-3 rounded-2xl text-sm font-medium flex flex-col items-center gap-1 text-champagne/85 hover:bg-white/10 transition col-span-2 sm:col-span-1">
+          <span class="text-xl">💋</span><span>11. Flying Kisses</span>
+        </button>
+      </div>
+
+      <!-- Active Game Stage -->
+      <div class="glass-card rounded-[2rem] p-6 sm:p-10 min-h-[420px] flex flex-col justify-center">
+
+        <!-- GAME 1: Love Memory Match -->
+        <div id="game-memory" class="game-panel">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <h3 class="font-serif text-2xl text-gold">Love Memory Match</h3>
+              <p class="text-sm text-champagne/75">Flip the cards and match all 6 romantic pairs!</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="memory-moves" class="px-4 py-1.5 rounded-full bg-white/10 text-sm">Moves: 0</span>
+              <button id="memory-reset" class="btn-romantic px-4 py-1.5 rounded-full text-sm font-medium">Restart</button>
+            </div>
+          </div>
+          <div id="memory-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 max-w-md mx-auto"></div>
+        </div>
+
+        <!-- GAME 2: Love Quiz -->
+        <div id="game-quiz" class="game-panel hidden">
+          <div class="max-w-xl mx-auto text-center">
+            <h3 class="font-serif text-2xl text-gold mb-1">Cute "Us" Love Quiz</h3>
+            <p class="text-sm text-champagne/75 mb-6">Answer these sweet questions, Hoori!</p>
+            <div id="quiz-body" class="space-y-5">
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+                <p id="quiz-progress" class="text-xs uppercase tracking-widest text-rosegold mb-2">Question 1 of 5</p>
+                <p id="quiz-question" class="text-lg sm:text-xl font-medium text-white mb-5"></p>
+                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+            </div>
+            <div id="quiz-result" class="hidden space-y-4 py-6">
+              <div class="text-5xl">💖</div>
+              <p id="quiz-score-text" class="font-serif text-3xl text-gold"></p>
+              <p id="quiz-msg" class="text-champagne/90"></p>
+              <button id="quiz-restart" class="btn-romantic px-6 py-2.5 rounded-full font-medium">Play Again</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 3: Catch the Hearts -->
+        <div id="game-catch" class="game-panel hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-serif text-2xl text-gold">Catch the Hearts</h3>
+              <p class="text-sm text-champagne/75">Move the basket (mouse or touch) to catch falling hearts!</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="px-3.5 py-1.5 rounded-full bg-white/10 text-sm">Score: <strong id="catch-score" class="text-gold">0</strong></span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white/10 text-sm">Time: <strong id="catch-time" class="text-blush">25</strong>s</span>
+              <button id="catch-start" class="btn-romantic px-5 py-1.5 rounded-full text-sm font-medium">Start</button>
+            </div>
+          </div>
+          <div id="catch-area" class="w-full h-72 sm:h-80 rounded-2xl bg-gradient-to-b from-[#170c2b] to-[#2e1135] border border-pink-300/25 relative select-none">
+            <div id="catch-basket" class="absolute bottom-3 text-4xl -translate-x-1/2 pointer-events-none transition-none" style="left: 50%;">🧺</div>
+            <div id="catch-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/40 backdrop-blur-[2px] text-center p-4">
+              <p class="text-lg font-medium text-champagne mb-2">Ready to catch all my love? 💕</p>
+              <p class="text-xs text-rosegold">Click "Start" and slide across the box!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 4: Spin the Love Wheel -->
+        <div id="game-wheel" class="game-panel hidden">
+          <div class="text-center max-w-lg mx-auto">
+            <h3 class="font-serif text-2xl text-gold mb-1">Spin the Love Wheel</h3>
+            <p class="text-sm text-champagne/75 mb-6">Spin for a sweet New Year promise or date idea!</p>
+
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 mx-auto mb-6">
+              <!-- Pointer Arrow -->
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 text-3xl drop-shadow">🔻</div>
+              <canvas id="wheel-canvas" width="300" height="300" class="w-full h-full rounded-full shadow-2xl border-4 border-amber-200/50"></canvas>
+            </div>
+
+            <button id="spin-btn" class="btn-romantic px-8 py-3 rounded-full font-semibold text-base">Spin the Wheel ✨</button>
+            <p id="wheel-result" class="mt-5 text-lg font-serif text-gold min-h-[28px]"></p>
+          </div>
+        </div>
+
+        <!-- GAME 5: Love Meter -->
+        <div id="game-meter" class="game-panel hidden">
+          <div class="max-w-md mx-auto text-center space-y-5">
+            <h3 class="font-serif text-2xl text-gold">Love Compatibility Meter</h3>
+            <p class="text-sm text-champagne/75">Let destiny calculate how perfectly we match!</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="meter-name1" type="text" value="Hoori" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 text-center focus:outline-none focus:border-pink-400" placeholder="Your Name" />
+              <input id="meter-name2" type="text" value="Forever Yours" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/40 text-center focus:outline-none focus:border-pink-400" placeholder="My Name" />
+            </div>
+
+            <button id="meter-btn" class="btn-romantic px-8 py-3 rounded-full font-semibold w-full sm:w-auto">Calculate Our Love 💓</button>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3">
+              <div id="meter-percent" class="font-serif text-5xl font-bold text-glow-gold">0%</div>
+              <div class="w-full h-4 rounded-full bg-white/10 overflow-hidden">
+                <div id="meter-bar" class="h-full w-0 bg-gradient-to-r from-pink-500 via-rose-400 to-amber-300 rounded-full transition-all duration-300"></div>
+              </div>
+              <p id="meter-verdict" class="text-sm text-champagne/85 min-h-[20px]">Tap the button above to see the magic!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 6: Love Word Puzzle (Unscrambler) -->
+        <div id="game-puzzle" class="game-panel hidden">
+          <div class="max-w-md mx-auto text-center space-y-5">
+            <h3 class="font-serif text-2xl text-gold">Love Word Unscramble</h3>
+            <p class="text-sm text-champagne/75">Unscramble these sweet words meant for us!</p>
+
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4">
+              <p id="puzzle-progress" class="text-xs uppercase tracking-widest text-rosegold">Word 1 of 5</p>
+              <div id="puzzle-scrambled" class="font-serif text-3xl sm:text-4xl tracking-[0.25em] text-gold font-bold"></div>
+              <p id="puzzle-hint" class="text-xs text-pink-200/90 italic"></p>
+              <input id="puzzle-input" type="text" placeholder="Type your guess..." class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white text-center uppercase tracking-widest focus:outline-none focus:border-gold" />
+              <div class="flex gap-3 justify-center">
+                <button id="puzzle-check" class="btn-romantic px-6 py-2.5 rounded-full font-medium">Check</button>
+                <button id="puzzle-next" class="glass-card px-5 py-2.5 rounded-full text-sm hover:bg-white/10">Skip</button>
+              </div>
+              <p id="puzzle-feedback" class="text-sm min-h-[20px]"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 7: Tic-Tac-Toe (Hearts vs Kisses) -->
+        <div id="game-ttt" class="game-panel hidden">
+          <div class="max-w-sm mx-auto text-center space-y-5">
+            <div>
+              <h3 class="font-serif text-2xl text-gold">Hearts vs Kisses</h3>
+              <p class="text-sm text-champagne/75">You are ❤️ and I am 😘. Let's play!</p>
+            </div>
+
+            <p id="ttt-status" class="text-sm font-medium text-pink-200">Your turn (❤️)</p>
+
+            <div id="ttt-board" class="grid grid-cols-3 gap-3"></div>
+
+            <button id="ttt-reset" class="btn-romantic px-6 py-2.5 rounded-full font-medium text-sm">New Game</button>
+          </div>
+        </div>
+
+        <!-- GAME 8: Secret Love Reasons Jar -->
+        <div id="game-jar" class="game-panel hidden">
+          <div class="max-w-lg mx-auto text-center space-y-6">
+            <div>
+              <h3 class="font-serif text-2xl text-gold">Secret Love Reasons Jar</h3>
+              <p class="text-sm text-champagne/75">Click the jar to pull out a reason why I love you, Hoori!</p>
+            </div>
+
+            <button id="jar-btn" class="mx-auto w-36 h-40 rounded-3xl bg-gradient-to-b from-amber-200/20 via-pink-300/20 to-rose-400/30 border-2 border-amber-200/50 flex flex-col items-center justify-center hover:scale-105 active:scale-95 transition shadow-[0_0_35px_rgba(255,122,162,0.3)] cursor-pointer">
+              <span class="text-6xl mb-1">🫙</span>
+              <span class="text-xs uppercase tracking-widest text-gold font-semibold">Tap Me!</span>
+            </button>
+
+            <div class="glass-card rounded-2xl p-6 min-h-[110px] flex flex-col items-center justify-center">
+              <p id="jar-note" class="font-serif italic text-lg sm:text-xl text-champagne leading-relaxed">
+                "Har ek note mein mera pyar chhupa hai... tap the jar!"
+              </p>
+              <span id="jar-count" class="text-xs text-rosegold mt-3"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 9: Hoori's Dance Floor & Cake Toss (Funny Celebration Game) -->
+        <div id="game-dance" class="game-panel hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-serif text-2xl text-gold">Hoori's Dance Floor &amp; Cake Toss 💃</h3>
+              <p class="text-sm text-champagne/75">Catch party treats (🎂🧁🥂🎉) and dodge 2026 Stress (😫📉)!</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="px-3.5 py-1.5 rounded-full bg-white/10 text-sm">Party Score: <strong id="dance-score" class="text-gold">0</strong></span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white/10 text-sm">Time: <strong id="dance-time" class="text-blush">25</strong>s</span>
+              <button id="dance-start" class="btn-romantic px-5 py-1.5 rounded-full text-sm font-medium">Start Party</button>
+            </div>
+          </div>
+          <div id="dance-area" class="w-full h-72 sm:h-80 rounded-2xl bg-gradient-to-b from-[#2b0f3f] via-[#1a0b2e] to-[#3a1232] border border-amber-300/30 relative overflow-hidden select-none touch-none">
+            <div id="dance-player" class="absolute bottom-3 text-4xl -translate-x-1/2 pointer-events-none" style="left: 50%;">💃</div>
+            <div id="dance-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/45 backdrop-blur-[2px] text-center p-4">
+              <p class="text-lg font-medium text-champagne mb-1">Ready to rule the 2027 Dance Floor, Hoori?</p>
+              <p class="text-xs text-rosegold">Click "Start Party" and slide left/right!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 10: Hoori's Crazy New Year Excuse & Resolution Spinner -->
+        <div id="game-spinner" class="game-panel hidden">
+          <div class="max-w-xl mx-auto text-center space-y-6">
+            <div>
+              <h3 class="font-serif text-2xl text-gold">Hoori's Crazy New Year Resolutions 🎰</h3>
+              <p class="text-sm text-champagne/75">Spin the slot machine for hilarious 2027 dares &amp; promises for Hoori &amp; Ahmed!</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-200/30 min-h-[140px] flex items-center justify-center bg-gradient-to-br from-pink-500/10 to-purple-900/20">
+              <p id="spinner-text" class="font-serif text-xl sm:text-2xl text-gold leading-relaxed">
+                "Tap spin to reveal Hoori &amp; Ahmed's crazy 2027 resolution!"
+              </p>
+            </div>
+
+            <button id="spinner-btn" class="btn-romantic px-8 py-3.5 rounded-full font-semibold text-base shadow-xl">
+              Spin Crazy Resolution 🎲
+            </button>
+          </div>
+        </div>
+
+        <!-- GAME 11: Catch the Flying Kisses for Hoori -->
+        <div id="game-kiss" class="game-panel hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-serif text-2xl text-gold">Catch the Flying Kisses for Hoori 💋</h3>
+              <p class="text-sm text-champagne/75">Catch Ahmed's flying kisses (💋) to fill Hoori's Kiss Meter!</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="send-kiss-btn" class="glass-card px-4 py-1.5 rounded-full text-xs sm:text-sm text-pink-200 hover:bg-pink-500/20 border border-pink-400/40 transition">Send Ahmed's Kiss 💋</button>
+              <button id="kiss-start" class="btn-romantic px-5 py-1.5 rounded-full text-sm font-medium">Start</button>
+            </div>
+          </div>
+
+          <!-- Kiss Meter Bar -->
+          <div class="mb-4">
+            <div class="flex justify-between text-xs text-rosegold mb-1">
+              <span>Hoori's Kiss Meter</span>
+              <span id="kiss-meter-text">0 / 100%</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-white/10 overflow-hidden">
+              <div id="kiss-meter-bar" class="h-full w-0 bg-gradient-to-r from-rose-500 via-pink-400 to-amber-300 rounded-full transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <div id="kiss-area" class="w-full h-72 sm:h-80 rounded-2xl bg-gradient-to-b from-[#1f0826] to-[#3b0f2f] border border-pink-400/30 relative overflow-hidden select-none touch-none">
+            <div id="kiss-catcher" class="absolute bottom-3 text-4xl -translate-x-1/2 pointer-events-none" style="left: 50%;">💖</div>
+            <div id="kiss-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/40 backdrop-blur-[2px] text-center p-4">
+              <p class="text-lg font-medium text-champagne mb-1">Ek meetha kiss Ahmed ki taraf se! 💋</p>
+              <p class="text-xs text-rosegold">Click "Start" and catch every flying kiss!</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sweet Footer -->
+  <footer class="relative z-10 border-t border-white/10 py-10 text-center px-4">
+    <p class="font-script text-3xl sm:text-4xl text-gold mb-2">Happy New Year 2027, Hoori</p>
+    <p class="text-sm text-champagne/70">Made with endless love &amp; late-night thoughts — <span class="text-blush font-medium">Hamesha Tumhara, Ahmed ❤️</span></p>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    /* ========================
+       TOAST NOTIFICATION
+    ========================= */
+    const toastBox = document.getElementById('toast-box');
+    const toastText = document.getElementById('toast-text');
+    const toastIcon = document.getElementById('toast-icon');
+    let toastTimer;
+    function showToast(msg, icon = '💖') {
+      toastText.textContent = msg;
+      toastIcon.textContent = icon;
+      toastBox.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    /* ========================
+       AMBIENT FIREWORKS & SPARKLES CANVAS
+    ========================= */
+    const canvas = document.getElementById('ambient-canvas');
+    const ctx = canvas.getContext('2d');
+    let fireworksEnabled = true;
+    let particles = [];
+    let ambientStars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Floating hearts / sparkles
+    for (let i = 0; i < 45; i++) {
+      ambientStars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.8,
+        speed: Math.random() * 0.4 + 0.15,
+        alpha: Math.random() * 0.7 + 0.2,
+        isHeart: Math.random() < 0.22,
+      });
+    }
+
+    function launchFirework(x, y) {
+      const colors = ['#ffd166', '#ff7aa2', '#f7d9c4', '#ff4d8d', '#fff1c1', '#c77dff'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = Math.random() * 4.5 + 1.8;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: Math.random() * 0.015 + 0.012,
+          color,
+          size: Math.random() * 2.5 + 1.5,
+        });
+      }
+    }
+
+    function burstCelebration() {
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          launchFirework(
+            canvas.width * (0.15 + Math.random() * 0.7),
+            canvas.height * (0.15 + Math.random() * 0.4)
+          );
+        }, i * 240);
+      }
+    }
+
+    let fwTick = 0;
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Ambient sparkles & tiny hearts
+      ambientStars.forEach((s) => {
+        s.y -= s.speed;
+        if (s.y < -20) {
+          s.y = canvas.height + 20;
+          s.x = Math.random() * canvas.width;
+        }
+        ctx.save();
+        ctx.globalAlpha = s.alpha;
+        if (s.isHeart) {
+          ctx.font = '12px serif';
+          ctx.fillStyle = '#ff7aa2';
+          ctx.fillText('❤', s.x, s.y);
+        } else {
+          ctx.fillStyle = '#ffe6b3';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      // Automatic gentle fireworks
+      if (fireworksEnabled) {
+        fwTick++;
+        if (fwTick % 140 === 0) {
+          launchFirework(
+            canvas.width * (0.1 + Math.random() * 0.8),
+            canvas.height * (0.12 + Math.random() * 0.35)
+          );
+        }
+      }
+
+      // Render burst particles
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045; // gravity
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+    // Toggle Fireworks button
+    const toggleFxBtn = document.getElementById('toggle-fx-btn');
+    const fxLabel = document.getElementById('fx-label');
+    toggleFxBtn.addEventListener('click', () => {
+      fireworksEnabled = !fireworksEnabled;
+      fxLabel.textContent = fireworksEnabled ? 'Fireworks: ON' : 'Fireworks: OFF';
+      showToast(fireworksEnabled ? 'Fireworks turned ON!' : 'Fireworks paused', fireworksEnabled ? '🎆' : '🌙');
+    });
+
+    /* ========================
+       COUPLE PHOTOS CROSSFADING SLIDESHOW
+    ========================= */
+    const bgSlides = document.querySelectorAll('#bg-slideshow .bg-slide');
+    const bgSlideshow = document.getElementById('bg-slideshow');
+    const toggleBgBtn = document.getElementById('toggle-bg-btn');
+    const bgLabel = document.getElementById('bg-label');
+    let bgIndex = 0;
+    let bgVisible = true;
+
+    setInterval(() => {
+      if (!bgVisible || !bgSlides.length) return;
+      bgSlides[bgIndex].classList.remove('active');
+      bgIndex = (bgIndex + 1) % bgSlides.length;
+      bgSlides[bgIndex].classList.add('active');
+    }, 6500);
+
+    toggleBgBtn.addEventListener('click', () => {
+      bgVisible = !bgVisible;
+      bgSlideshow.style.opacity = bgVisible ? '1' : '0';
+      bgLabel.textContent = bgVisible ? 'Photos: ON' : 'Photos: OFF';
+      showToast(bgVisible ? 'Couple background photos ON' : 'Couple background photos OFF', '🖼️');
+    });
+
+    // Celebrate button
+    document.getElementById('celebrate-btn').addEventListener('click', () => {
+      burstCelebration();
+      showToast('Happy New Year 2027, My Love Hoori!', '🎉');
+    });
+
+    /* ========================
+       COUNTDOWN TO 2027
+    ========================= */
+    const targetDate = new Date('2027-01-01T00:00:00').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById('countdown-heading').textContent = '✨ Happy New Year 2027, My Love Hoori! ✨';
+        document.getElementById('cd-days').textContent = '20';
+        document.getElementById('cd-hours').textContent = '27';
+        document.getElementById('cd-mins').textContent = '❤️';
+        document.getElementById('cd-secs').textContent = '✨';
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ========================
+       LOVE LETTER ENVELOPE REVEAL
+    ========================= */
+    const openLetterBtn = document.getElementById('open-letter-btn');
+    const letterContent = document.getElementById('letter-content');
+    const envelopeHint = document.getElementById('envelope-hint');
+    const sealEmoji = document.getElementById('seal-emoji');
+    let letterOpen = false;
+
+    openLetterBtn.addEventListener('click', () => {
+      letterOpen = !letterOpen;
+      if (letterOpen) {
+        letterContent.style.maxHeight = letterContent.scrollHeight + 80 + 'px';
+        letterContent.classList.remove('opacity-0', 'translate-y-4');
+        envelopeHint.textContent = 'Tap the seal again to fold the letter';
+        sealEmoji.textContent = '💌';
+        burstCelebration();
+        showToast('Meri Pyari Hoori ke liye...', '💌');
+      } else {
+        letterContent.style.maxHeight = '0px';
+        letterContent.classList.add('opacity-0', 'translate-y-4');
+        envelopeHint.textContent = 'Tap the wax seal below to open your New Year love letter';
+        sealEmoji.textContent = '❤️';
+      }
+    });
+
+    /* ========================
+       GAME TABS SWITCHER
+    ========================= */
+    const gameTabs = document.querySelectorAll('.game-tab');
+    const gamePanels = document.querySelectorAll('.game-panel');
+    gameTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.game;
+        gameTabs.forEach((t) => {
+          t.classList.remove('border-pink-400/60', 'bg-pink-500/20', 'text-white');
+          t.classList.add('text-champagne/85');
+        });
+        tab.classList.add('border-pink-400/60', 'bg-pink-500/20', 'text-white');
+        tab.classList.remove('text-champagne/85');
+
+        gamePanels.forEach((p) => p.classList.add('hidden'));
+        document.getElementById('game-' + target).classList.remove('hidden');
+      });
+    });
+
+    /* ========================
+       GAME 1: LOVE MEMORY MATCH
+    ========================= */
+    const memEmojis = ['💖', '🌹', '💍', '🍫', '🧸', '✨'];
+    let memCards = [], memFlipped = [], memMoves = 0, memMatched = 0, memLock = false;
+    const memGrid = document.getElementById('memory-grid');
+    const memMovesEl = document.getElementById('memory-moves');
+
+    function initMemory() {
+      memCards = [...memEmojis, ...memEmojis].sort(() => Math.random() - 0.5);
+      memFlipped = [];
+      memMoves = 0;
+      memMatched = 0;
+      memLock = false;
+      memMovesEl.textContent = 'Moves: 0';
+      memGrid.innerHTML = '';
+
+      memCards.forEach((emoji) => {
+        const card = document.createElement('div');
+        card.className = 'memory-card h-20 sm:h-24 cursor-pointer';
+        card.dataset.emoji = emoji;
+        card.innerHTML = `
+          <div class="memory-inner">
+            <div class="memory-front bg-gradient-to-br from-pink-500/30 to-purple-900/50 border border-pink-300/30 text-2xl">💌</div>
+            <div class="memory-back bg-gradient-to-br from-amber-200/20 to-pink-500/30 border border-gold/50 text-3xl">${emoji}</div>
+          </div>`;
+        card.addEventListener('click', () => flipCard(card));
+        memGrid.appendChild(card);
+      });
+    }
+
+    function flipCard(card) {
+      if (memLock || card.classList.contains('flipped')) return;
+      card.classList.add('flipped');
+      memFlipped.push(card);
+      if (memFlipped.length === 2) {
+        memMoves++;
+        memMovesEl.textContent = `Moves: ${memMoves}`;
+        const [a, b] = memFlipped;
+        if (a.dataset.emoji === b.dataset.emoji) {
+          memMatched++;
+          memFlipped = [];
+          if (memMatched === memEmojis.length) {
+            burstCelebration();
+            showToast(`You matched all pairs in ${memMoves} moves, genius Hoori!`, '🏆');
+          }
+        } else {
+          memLock = true;
+          setTimeout(() => {
+            a.classList.remove('flipped');
+            b.classList.remove('flipped');
+            memFlipped = [];
+            memLock = false;
+          }, 700);
+        }
+      }
+    }
+    document.getElementById('memory-reset').addEventListener('click', initMemory);
+    initMemory();
+
+    /* ========================
+       GAME 2: LOVE QUIZ
+    ========================= */
+    const quizData = [
+      { q: 'Who has the most contagious and prettiest smile in the world?', opts: ['Hoori', 'Meri Pyari Hoori', 'Definitely Hoori', 'All of the above!'], ans: 3 },
+      { q: 'What is my favorite part of the day?', opts: ['Sleeping', 'Talking to Hoori', 'Scrolling', 'Traffic'], ans: 1 },
+      { q: 'How much do I love you in 2027?', opts: ['A lot', 'More than 2026', 'To the moon & back', 'Infinite & beyond'], ans: 3 },
+      { q: 'What makes every ordinary moment feel magical?', opts: ['Rain', 'Coffee', 'Being with Hoori', 'WiFi'], ans: 2 },
+      { q: 'What is our New Year 2027 resolution?', opts: ['More dates & hugs', 'Even more laughter', 'Never letting go', 'All of these together!'], ans: 3 },
+    ];
+    let qIdx = 0, qScore = 0;
+
+    function renderQuiz() {
+      const item = quizData[qIdx];
+      document.getElementById('quiz-progress').textContent = `Question ${qIdx + 1} of ${quizData.length}`;
+      document.getElementById('quiz-question').textContent = item.q;
+      const optsEl = document.getElementById('quiz-options');
+      optsEl.innerHTML = '';
+      item.opts.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'glass-card px-4 py-3 rounded-xl text-sm hover:bg-pink-500/25 hover:border-pink-400/60 transition';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          if (i === item.ans) qScore++;
+          qIdx++;
+          if (qIdx < quizData.length) {
+            renderQuiz();
+          } else {
+            document.getElementById('quiz-body').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('quiz-score-text').textContent = `${qScore} / ${quizData.length} — Perfect Heart!`;
+            document.getElementById('quiz-msg').textContent = 'Chahe score kuch bhi ho, Hoori mere dil ki sabse top winner hai! ❤️';
+            burstCelebration();
+          }
+        });
+        optsEl.appendChild(btn);
+      });
+    }
+    document.getElementById('quiz-restart').addEventListener('click', () => {
+      qIdx = 0; qScore = 0;
+      document.getElementById('quiz-body').classList.remove('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      renderQuiz();
+    });
+    renderQuiz();
+
+    /* ========================
+       GAME 3: CATCH THE HEARTS
+    ========================= */
+    const catchArea = document.getElementById('catch-area');
+    const basket = document.getElementById('catch-basket');
+    const catchOverlay = document.getElementById('catch-overlay');
+    let catchScore = 0, catchTime = 25, catchRunning = false, catchInterval, spawnInterval;
+
+    function moveBasket(clientX) {
+      const rect = catchArea.getBoundingClientRect();
+      let x = clientX - rect.left;
+      x = Math.max(24, Math.min(rect.width - 24, x));
+      basket.style.left = x + 'px';
+    }
+    catchArea.addEventListener('mousemove', (e) => { if (catchRunning) moveBasket(e.clientX); });
+    catchArea.addEventListener('touchmove', (e) => {
+      if (catchRunning && e.touches[0]) moveBasket(e.touches[0].clientX);
+    }, { passive: true });
+
+    document.getElementById('catch-start').addEventListener('click', () => {
+      catchScore = 0; catchTime = 25; catchRunning = true;
+      document.getElementById('catch-score').textContent = '0';
+      document.getElementById('catch-time').textContent = '25';
+      catchOverlay.classList.add('hidden');
+      clearInterval(catchInterval);
+      clearInterval(spawnInterval);
+
+      spawnInterval = setInterval(() => {
+        if (!catchRunning) return;
+        const h = document.createElement('div');
+        h.className = 'falling-heart';
+        h.textContent = ['❤️', '💖', '💕', '💗'][Math.floor(Math.random() * 4)];
+        const startX = 20 + Math.random() * (catchArea.clientWidth - 40);
+        h.style.left = startX + 'px';
+        h.style.top = '-30px';
+        catchArea.appendChild(h);
+
+        let y = -30;
+        const speed = 2.8 + Math.random() * 2.2;
+        const fall = setInterval(() => {
+          if (!catchRunning) { h.remove(); clearInterval(fall); return; }
+          y += speed;
+          h.style.top = y + 'px';
+          const bRect = basket.getBoundingClientRect();
+          const hRect = h.getBoundingClientRect();
+          if (hRect.bottom >= bRect.top + 8 && hRect.left < bRect.right && hRect.right > bRect.left && hRect.top < bRect.bottom) {
+            catchScore++;
+            document.getElementById('catch-score').textContent = catchScore;
+            h.remove();
+            clearInterval(fall);
+          } else if (y > catchArea.clientHeight + 20) {
+            h.remove();
+            clearInterval(fall);
+          }
+        }, 16);
+      }, 650);
+
+      catchInterval = setInterval(() => {
+        catchTime--;
+        document.getElementById('catch-time').textContent = catchTime;
+        if (catchTime <= 0) {
+          catchRunning = false;
+          clearInterval(catchInterval);
+          clearInterval(spawnInterval);
+          catchOverlay.classList.remove('hidden');
+          catchOverlay.innerHTML = `<p class="text-xl font-serif text-gold mb-1">You caught ${catchScore} hearts!</p><p class="text-sm text-champagne">And you already caught mine forever ❤️</p>`;
+          burstCelebration();
+        }
+      }, 1000);
+    });
+
+    /* ========================
+       GAME 4: SPIN THE LOVE WHEEL
+    ========================= */
+    const wheelItems = ['Tight Hug 🤗', 'Movie Night 🎬', 'Long Drive 🚗', 'Ice Cream Date 🍦', '100 Kisses 😘', 'Dinner Date 🍽️'];
+    const wheelColors = ['#d94682', '#7c2d62', '#e07a5f', '#9d4edd', '#f28482', '#b5179e'];
+    const wCanvas = document.getElementById('wheel-canvas');
+    const wCtx = wCanvas.getContext('2d');
+    let wheelAngle = 0, spinning = false;
+
+    function drawWheel() {
+      const len = wheelItems.length;
+      const arc = (Math.PI * 2) / len;
+      wCtx.clearRect(0, 0, 300, 300);
+      wCtx.save();
+      wCtx.translate(150, 150);
+      wCtx.rotate(wheelAngle);
+      for (let i = 0; i < len; i++) {
+        wCtx.beginPath();
+        wCtx.fillStyle = wheelColors[i];
+        wCtx.moveTo(0, 0);
+        wCtx.arc(0, 0, 146, i * arc, (i + 1) * arc);
+        wCtx.fill();
+        wCtx.save();
+        wCtx.rotate(i * arc + arc / 2);
+        wCtx.textAlign = 'right';
+        wCtx.fillStyle = '#fff';
+        wCtx.font = 'bold 13px Inter, sans-serif';
+        wCtx.fillText(wheelItems[i], 132, 5);
+        wCtx.restore();
+      }
+      wCtx.restore();
+      // Center button circle
+      wCtx.beginPath();
+      wCtx.arc(150, 150, 22, 0, Math.PI * 2);
+      wCtx.fillStyle = '#ffd166';
+      wCtx.fill();
+      wCtx.fillStyle = '#4a0e2e';
+      wCtx.font = '18px serif';
+      wCtx.textAlign = 'center';
+      wCtx.fillText('❤', 150, 156);
+    }
+    drawWheel();
+
+    document.getElementById('spin-btn').addEventListener('click', () => {
+      if (spinning) return;
+      spinning = true;
+      document.getElementById('wheel-result').textContent = 'Spinning... ✨';
+      const spinExtra = Math.PI * 6 + Math.random() * Math.PI * 4;
+      const start = wheelAngle;
+      const startTime = performance.now();
+      const duration = 3200;
+
+      function animSpin(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const ease = 1 - Math.pow(1 - t, 3);
+        wheelAngle = start + spinExtra * ease;
+        drawWheel();
+        if (t < 1) {
+          requestAnimationFrame(animSpin);
+        } else {
+          spinning = false;
+          const normalized = ((Math.PI * 1.5 - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const idx = Math.floor(normalized / ((Math.PI * 2) / wheelItems.length));
+          const winner = wheelItems[idx];
+          document.getElementById('wheel-result').textContent = `Yay! Next up: ${winner}`;
+          showToast(`Hoori won: ${winner}`, '🎡');
+        }
+      }
+      requestAnimationFrame(animSpin);
+    });
+
+    /* ========================
+       GAME 5: LOVE METER
+    ========================= */
+    document.getElementById('meter-btn').addEventListener('click', () => {
+      const n1 = document.getElementById('meter-name1').value.trim() || 'Hoori';
+      const n2 = document.getElementById('meter-name2').value.trim() || 'Me';
+      const target = 100 + Math.floor(Math.random() * 12); // Always 100% - 111%!
+      let current = 0;
+      const pctEl = document.getElementById('meter-percent');
+      const barEl = document.getElementById('meter-bar');
+      const verdictEl = document.getElementById('meter-verdict');
+      verdictEl.textContent = 'Measuring heartbeats...';
+
+      const timer = setInterval(() => {
+        current += 2;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+          verdictEl.textContent = `${n1} + ${n2} = Soulmates Forever! Beyond 100% perfection! 💖`;
+          burstCelebration();
+        }
+        pctEl.textContent = current + '%';
+        barEl.style.width = Math.min(current, 100) + '%';
+      }, 28);
+    });
+
+    /* ========================
+       GAME 6: WORD UNSCRAMBLER
+    ========================= */
+    const wordsList = [
+      { word: 'HOORI', hint: 'The most precious person in my life' },
+      { word: 'FOREVER', hint: 'How long I want to stay with you' },
+      { word: 'SMILE', hint: 'My favorite thing on your face' },
+      { word: 'HEART', hint: 'Where you live safely' },
+      { word: 'LOVE', hint: 'What I feel for you every single second' },
+    ];
+    let wIdx = 0;
+    function scrambleWord(w) {
+      let s = w.split('').sort(() => Math.random() - 0.5).join('');
+      return s === w ? w.split('').reverse().join('') : s;
+    }
+    function loadPuzzle() {
+      const item = wordsList[wIdx];
+      document.getElementById('puzzle-progress').textContent = `Word ${wIdx + 1} of ${wordsList.length}`;
+      document.getElementById('puzzle-scrambled').textContent = scrambleWord(item.word);
+      document.getElementById('puzzle-hint').textContent = `Hint: ${item.hint}`;
+      document.getElementById('puzzle-input').value = '';
+      document.getElementById('puzzle-feedback').textContent = '';
+    }
+    document.getElementById('puzzle-check').addEventListener('click', () => {
+      const guess = document.getElementById('puzzle-input').value.trim().toUpperCase();
+      const target = wordsList[wIdx].word;
+      const fb = document.getElementById('puzzle-feedback');
+      if (guess === target) {
+        fb.textContent = 'Correct! You nailed it, Hoori! ✨';
+        fb.className = 'text-sm text-gold min-h-[20px]';
+        showToast(`${target} — Sahi jawab!`, '🎉');
+        setTimeout(() => { wIdx = (wIdx + 1) % wordsList.length; loadPuzzle(); }, 1200);
+      } else {
+        fb.textContent = 'Almost! Try again my love 💕';
+        fb.className = 'text-sm text-blush min-h-[20px]';
+      }
+    });
+    document.getElementById('puzzle-next').addEventListener('click', () => {
+      wIdx = (wIdx + 1) % wordsList.length;
+      loadPuzzle();
+    });
+    loadPuzzle();
+
+    /* ========================
+       GAME 7: TIC-TAC-TOE (Hearts vs Kisses)
+    ========================= */
+    const tttBoardEl = document.getElementById('ttt-board');
+    const tttStatus = document.getElementById('ttt-status');
+    let tttState = Array(9).fill('');
+    let tttActive = true;
+    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+    function checkTTTWin(p) {
+      return wins.some((c) => c.every((i) => tttState[i] === p));
+    }
+    function renderTTT() {
+      tttBoardEl.innerHTML = '';
+      tttState.forEach((cell, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'h-20 sm:h-24 rounded-2xl bg-white/5 border border-pink-300/25 text-3xl sm:text-4xl flex items-center justify-center hover:bg-white/10 transition';
+        btn.textContent = cell;
+        btn.addEventListener('click', () => {
+          if (!tttActive || tttState[i]) return;
+          tttState[i] = '❤️';
+          if (checkTTTWin('❤️')) {
+            tttActive = false;
+            tttStatus.textContent = 'You win, Hoori! You win my heart too! 🏆❤️';
+            renderTTT();
+            burstCelebration();
+            return;
+          }
+          if (!tttState.includes('')) {
+            tttActive = false;
+            tttStatus.textContent = "It's a tie — we're equally in love! 💕";
+            renderTTT();
+            return;
+          }
+          // Friendly AI move
+          tttStatus.textContent = 'My turn... 😘';
+          renderTTT();
+          setTimeout(() => {
+            const empty = tttState.map((v, idx) => (v === '' ? idx : -1)).filter((v) => v !== -1);
+            if (!empty.length) return;
+            const pick = empty[Math.floor(Math.random() * empty.length)];
+            tttState[pick] = '😘';
+            if (checkTTTWin('😘')) {
+              tttActive = false;
+              tttStatus.textContent = 'I win a kiss! 😘❤️';
+            } else {
+              tttStatus.textContent = 'Your turn (❤️)';
+            }
+            renderTTT();
+          }, 420);
+        });
+        tttBoardEl.appendChild(btn);
+      });
+    }
+    document.getElementById('ttt-reset').addEventListener('click', () => {
+      tttState = Array(9).fill('');
+      tttActive = true;
+      tttStatus.textContent = 'Your turn (❤️)';
+      renderTTT();
+    });
+    renderTTT();
+
+    /* ========================
+       GAME 8: SECRET LOVE REASONS JAR
+    ========================= */
+    const reasons = [
+      'Because tumhari muskurahat mera din bana deti hai. 😊',
+      'Because you make even silent moments feel so peaceful and warm.',
+      'Tumhari awaaz mere liye duniya ka sabse khoobsurat music hai. 🎶',
+      'Because you care so deeply with the purest heart.',
+      'Kyunke tum mere har khwab ka sabse pyara hissa ho. ✨',
+      'Because talking to you makes every worry disappear.',
+      'Tumhari chhoti chhoti baatein mujhe hamesha hasa deti hain. 💕',
+      'Because with you, 2027 already feels like the best year of my life!',
+    ];
+    let reasonIdx = 0;
+    document.getElementById('jar-btn').addEventListener('click', () => {
+      const note = reasons[reasonIdx % reasons.length];
+      document.getElementById('jar-note').textContent = `"${note}"`;
+      document.getElementById('jar-count').textContent = `Note ${(reasonIdx % reasons.length) + 1} of ${reasons.length}`;
+      reasonIdx++;
+      showToast('A sweet reason just for Hoori!', '🫙');
+    });
+
+    /* ========================
+       GAME 9: HOORI'S DANCE FLOOR & CAKE TOSS
+    ========================= */
+    const danceArea = document.getElementById('dance-area');
+    const dancePlayer = document.getElementById('dance-player');
+    const danceOverlay = document.getElementById('dance-overlay');
+    let danceScore = 0, danceTime = 25, danceRunning = false, danceTimer, danceSpawn;
+
+    function moveDancePlayer(clientX) {
+      const rect = danceArea.getBoundingClientRect();
+      let x = clientX - rect.left;
+      x = Math.max(24, Math.min(rect.width - 24, x));
+      dancePlayer.style.left = x + 'px';
+    }
+    danceArea.addEventListener('mousemove', (e) => { if (danceRunning) moveDancePlayer(e.clientX); });
+    danceArea.addEventListener('touchmove', (e) => {
+      if (danceRunning && e.touches[0]) moveDancePlayer(e.touches[0].clientX);
+    }, { passive: true });
+
+    document.getElementById('dance-start').addEventListener('click', () => {
+      danceScore = 0; danceTime = 25; danceRunning = true;
+      document.getElementById('dance-score').textContent = '0';
+      document.getElementById('dance-time').textContent = '25';
+      danceOverlay.classList.add('hidden');
+      clearInterval(danceTimer);
+      clearInterval(danceSpawn);
+
+      danceSpawn = setInterval(() => {
+        if (!danceRunning) return;
+        const isBad = Math.random() < 0.25;
+        const el = document.createElement('div');
+        el.className = 'falling-heart';
+        el.textContent = isBad
+          ? ['😫', '📉'][Math.floor(Math.random() * 2)]
+          : ['🎂', '🧁', '🥂', '🎉'][Math.floor(Math.random() * 4)];
+        const startX = 20 + Math.random() * (danceArea.clientWidth - 40);
+        el.style.left = startX + 'px';
+        el.style.top = '-30px';
+        danceArea.appendChild(el);
+
+        let y = -30;
+        const speed = 3 + Math.random() * 2.2;
+        const fall = setInterval(() => {
+          if (!danceRunning) { el.remove(); clearInterval(fall); return; }
+          y += speed;
+          el.style.top = y + 'px';
+          const pRect = dancePlayer.getBoundingClientRect();
+          const eRect = el.getBoundingClientRect();
+          if (eRect.bottom >= pRect.top + 8 && eRect.left < pRect.right && eRect.right > pRect.left && eRect.top < pRect.bottom) {
+            if (isBad) {
+              danceScore = Math.max(0, danceScore - 2);
+              showToast('Oops! 2026 stress dodged late!', '😅');
+            } else {
+              danceScore += 1;
+              if (danceScore === 5) showToast('Cake level: Royal Queen Hoori! 🎂', '👑');
+              if (danceScore === 10) showToast('Hoori broke the dance floor! 💃', '🔥');
+            }
+            document.getElementById('dance-score').textContent = danceScore;
+            el.remove();
+            clearInterval(fall);
+          } else if (y > danceArea.clientHeight + 20) {
+            el.remove();
+            clearInterval(fall);
+          }
+        }, 16);
+      }, 620);
+
+      danceTimer = setInterval(() => {
+        danceTime--;
+        document.getElementById('dance-time').textContent = danceTime;
+        if (danceTime <= 0) {
+          danceRunning = false;
+          clearInterval(danceTimer);
+          clearInterval(danceSpawn);
+          danceOverlay.classList.remove('hidden');
+          danceOverlay.innerHTML = `<p class="text-xl font-serif text-gold mb-1">Party Over! Score: ${danceScore}</p><p class="text-sm text-champagne">Hoori is the official 2027 Dance Queen! 💃🎉</p>`;
+          burstCelebration();
+        }
+      }, 1000);
+    });
+
+    /* ========================
+       GAME 10: HOORI'S CRAZY NEW YEAR RESOLUTIONS
+    ========================= */
+    const funnyResolutions = [
+      'Ahmed must buy Hoori 3 plates of biryani before saying no! 🍛',
+      'Hoori gets unlimited "Drama Queen" passes throughout 2027! 👑',
+      'Zero diet talk allowed until February... maybe March! 🧁',
+      'Whenever Hoori says "I\'m hungry", Ahmed magically delivers snacks! 🍫',
+      'Hoori wins every single argument in 2027 automatically! ✅',
+      'Ahmed owes Hoori a surprise long drive with her favorite playlist! 🚗',
+      'No ignoring texts for more than 5 minutes — penalty is 10 kisses! 💋',
+      'Official rule: Hoori is always right. Refer to rule #1 if in doubt! 😂',
+    ];
+    let spinBusy = false;
+    document.getElementById('spinner-btn').addEventListener('click', () => {
+      if (spinBusy) return;
+      spinBusy = true;
+      const textEl = document.getElementById('spinner-text');
+      let ticks = 0;
+      const interval = setInterval(() => {
+        textEl.textContent = funnyResolutions[Math.floor(Math.random() * funnyResolutions.length)];
+        ticks++;
+        if (ticks >= 12) {
+          clearInterval(interval);
+          spinBusy = false;
+          burstCelebration();
+          showToast('New 2027 Rule Locked In! 🎉', '🎰');
+        }
+      }, 90);
+    });
+
+    /* ========================
+       GAME 11: CATCH THE FLYING KISSES FOR HOORI
+    ========================= */
+    const kissArea = document.getElementById('kiss-area');
+    const kissCatcher = document.getElementById('kiss-catcher');
+    const kissOverlay = document.getElementById('kiss-overlay');
+    const kissMeterBar = document.getElementById('kiss-meter-bar');
+    const kissMeterText = document.getElementById('kiss-meter-text');
+    let kissMeter = 0, kissRunning = false, kissSpawn;
+
+    function moveKissCatcher(clientX) {
+      const rect = kissArea.getBoundingClientRect();
+      let x = clientX - rect.left;
+      x = Math.max(24, Math.min(rect.width - 24, x));
+      kissCatcher.style.left = x + 'px';
+    }
+    kissArea.addEventListener('mousemove', (e) => { if (kissRunning) moveKissCatcher(e.clientX); });
+    kissArea.addEventListener('touchmove', (e) => {
+      if (kissRunning && e.touches[0]) moveKissCatcher(e.touches[0].clientX);
+    }, { passive: true });
+
+    function spawnKiss() {
+      const k = document.createElement('div');
+      k.className = 'falling-heart';
+      k.textContent = Math.random() < 0.78 ? '💋' : '🌹';
+      const startX = 20 + Math.random() * (kissArea.clientWidth - 40);
+      k.style.left = startX + 'px';
+      k.style.top = '-30px';
+      kissArea.appendChild(k);
+
+      let y = -30;
+      const speed = 2.6 + Math.random() * 2;
+      const fall = setInterval(() => {
+        if (!kissRunning && kissMeter < 100) { k.remove(); clearInterval(fall); return; }
+        y += speed;
+        k.style.top = y + 'px';
+        const cRect = kissCatcher.getBoundingClientRect();
+        const kRect = k.getBoundingClientRect();
+        if (kRect.bottom >= cRect.top + 8 && kRect.left < cRect.right && kRect.right > cRect.left && kRect.top < cRect.bottom) {
+          kissMeter = Math.min(100, kissMeter + 10);
+          kissMeterBar.style.width = kissMeter + '%';
+          kissMeterText.textContent = `${kissMeter} / 100%`;
+          k.remove();
+          clearInterval(fall);
+          if (kissMeter >= 100) {
+            kissRunning = false;
+            clearInterval(kissSpawn);
+            kissOverlay.classList.remove('hidden');
+            kissOverlay.innerHTML = `<p class="text-xl font-serif text-gold mb-1">Kiss Meter Full! 100% 💋</p><p class="text-sm text-champagne">Hoori wins unlimited kisses from Ahmed in 2027! 😘</p>`;
+            burstCelebration();
+            showToast('Hoori wins unlimited kisses in 2027! 😘', '💋');
+          } else {
+            showToast('Ek meetha kiss Ahmed ki taraf se! 💋', '💕');
+          }
+        } else if (y > kissArea.clientHeight + 20) {
+          k.remove();
+          clearInterval(fall);
+        }
+      }, 16);
+    }
+
+    document.getElementById('kiss-start').addEventListener('click', () => {
+      kissMeter = 0;
+      kissRunning = true;
+      kissMeterBar.style.width = '0%';
+      kissMeterText.textContent = '0 / 100%';
+      kissOverlay.classList.add('hidden');
+      clearInterval(kissSpawn);
+      kissSpawn = setInterval(() => {
+        if (kissRunning) spawnKiss();
+      }, 750);
+    });
+
+    document.getElementById('send-kiss-btn').addEventListener('click', () => {
+      if (!kissRunning) {
+        kissRunning = true;
+        kissOverlay.classList.add('hidden');
+      }
+      spawnKiss();
+      showToast('Ahmed sent a flying kiss to Hoori! 💋', '😘');
+    });
+  </script>
+</body>
+</html>
